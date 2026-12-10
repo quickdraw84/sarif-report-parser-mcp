@@ -1,0 +1,35 @@
+{
+    "$schema": "https://apify.com/schemas/v1/actor.ide.json",
+    "actorSpecification": 1,
+    "name": "sarif-report-parser-mcp",
+    "exampleRunInput": {
+        "body": "{\"minSeverity\":\"note\",\"deduplicate\":true,\"failOnSeverity\":\"error\",\"maxErrors\":0,\"dryRun\":true}",
+        "contentType": "application/json"
+    },
+    "version": "0.1",
+    "buildTag": "latest",
+    "usesStandbyMode": false,
+    "defaultRunOptions": {
+        "build": "latest",
+        "timeoutSecs": 300,
+        "memoryMbytes": 512
+    },
+    "meta": {
+        "templateId": "python-empty",
+        "generatedBy": "Antigravity with Gemini"
+    },
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "title": "SARIF Report Parser MCP - SAST & CI/CD Gate",
+    "description": "Parse SARIF 2.1.0 static-analysis reports (CodeQL, Semgrep, Trivy, Snyk, Bandit) locally, normalize CWE/severity findings, deduplicate by fingerprint, and evaluate CI/CD pass/fail gates.",
+    "seoTitle": "SARIF 2.1.0 Security Report Parser & Dedup",
+    "seoDescription": "Parse SARIF 2.1.0 reports from CodeQL, Semgrep, Trivy, Snyk, and Bandit locally with CWE mapping, fingerprint deduplication, and CI/CD pass gates.",
+    "categories": [
+        "DEVELOPER_TOOLS",
+        "AI"
+    ]
+}

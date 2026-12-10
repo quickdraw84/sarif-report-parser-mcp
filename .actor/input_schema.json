@@ -1,0 +1,82 @@
+{
+    "$schema": "https://apify.com/schemas/v1/input.ide.json",
+    "title": "SARIF 2.1.0 Report Parser & CI Gate Input",
+    "description": "Ingest one or more SARIF 2.1.0 static-analysis JSON reports (CodeQL, Semgrep, Trivy, Snyk, Bandit) locally for CWE normalization, fingerprint deduplication, and CI/CD pass/fail gating.",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "sarifReports": {
+            "title": "SARIF 2.1.0 Reports (JSON Strings)",
+            "type": "array",
+            "description": "Array of raw SARIF 2.1.0 JSON report strings.",
+            "editor": "stringList",
+            "default": [
+                "{\"$schema\":\"https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json\",\"version\":\"2.1.0\",\"runs\":[{\"tool\":{\"driver\":{\"name\":\"Semgrep\",\"semanticVersion\":\"1.95.0\",\"rules\":[{\"id\":\"python.lang.security.audit.formatted-sql-query\",\"name\":\"FormattedSqlQuery\",\"shortDescription\":{\"text\":\"Potential SQL injection via string formatting\"},\"defaultConfiguration\":{\"level\":\"error\"},\"properties\":{\"tags\":[\"security\",\"CWE-89\"],\"security-severity\":\"8.8\"}},{\"id\":\"python.lang.best-practice.hardcoded-tmp-path\",\"name\":\"HardcodedTmpPath\",\"shortDescription\":{\"text\":\"Insecure temporary directory path\"},\"defaultConfiguration\":{\"level\":\"warning\"},\"properties\":{\"tags\":[\"security\",\"CWE-377\"]}}]}},\"results\":[{\"ruleId\":\"python.lang.security.audit.formatted-sql-query\",\"level\":\"error\",\"message\":{\"text\":\"Unsanitized user_id interpolated into SQL SELECT query.\"},\"locations\":[{\"physicalLocation\":{\"artifactLocation\":{\"uri\":\"src/db/queries.py\"},\"region\":{\"startLine\":42,\"endLine\":42,\"startColumn\":12,\"endColumn\":58,\"snippet\":{\"text\":\"cursor.execute(f'SELECT * FROM users WHERE id = {user_id}')\"}}}}],\"partialFingerprints\":{\"primaryLocationLineHash\":\"fp-sql-89-line42\"}},{\"ruleId\":\"python.lang.best-practice.hardcoded-tmp-path\",\"level\":\"warning\",\"message\":{\"text\":\"Use tempfile.mkstemp() instead of /tmp/export.csv.\"},\"locations\":[{\"physicalLocation\":{\"artifactLocation\":{\"uri\":\"src/utils/export.py\"},\"region\":{\"startLine\":17,\"startColumn\":5}}}]}]},{\"tool\":{\"driver\":{\"name\":\"CodeQL\",\"semanticVersion\":\"2.19.1\",\"rules\":[{\"id\":\"py/sql-injection\",\"name\":\"SqlInjection\",\"defaultConfiguration\":{\"level\":\"error\"},\"properties\":{\"tags\":[\"security\",\"external/cwe/cwe-089\"],\"security-severity\":\"9.0\"}},{\"id\":\"py/unused-import\",\"name\":\"UnusedImport\",\"defaultConfiguration\":{\"level\":\"note\"},\"properties\":{\"tags\":[\"maintainability\"]}}]}},\"results\":[{\"ruleId\":\"py/sql-injection\",\"level\":\"error\",\"message\":{\"text\":\"SQL query built from user-controlled source.\"},\"locations\":[{\"physicalLocation\":{\"artifactLocation\":{\"uri\":\"./src/db/queries.py\"},\"region\":{\"startLine\":42,\"startColumn\":12}}}],\"partialFingerprints\":{\"primaryLocationLineHash\":\"fp-sql-89-line42\"}},{\"ruleId\":\"py/unused-import\",\"level\":\"note\",\"message\":{\"text\":\"Unused import 'os' in module.\"},\"locations\":[{\"physicalLocation\":{\"artifactLocation\":{\"uri\":\"src/utils/export.py\"},\"region\":{\"startLine\":3,\"startColumn\":1}}}]}]}]}"
+            ],
+            "prefill": [
+                "{\"$schema\":\"https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json\",\"version\":\"2.1.0\",\"runs\":[{\"tool\":{\"driver\":{\"name\":\"Semgrep\",\"semanticVersion\":\"1.95.0\",\"rules\":[{\"id\":\"python.lang.security.audit.formatted-sql-query\",\"name\":\"FormattedSqlQuery\",\"shortDescription\":{\"text\":\"Potential SQL injection via string formatting\"},\"defaultConfiguration\":{\"level\":\"error\"},\"properties\":{\"tags\":[\"security\",\"CWE-89\"],\"security-severity\":\"8.8\"}},{\"id\":\"python.lang.best-practice.hardcoded-tmp-path\",\"name\":\"HardcodedTmpPath\",\"shortDescription\":{\"text\":\"Insecure temporary directory path\"},\"defaultConfiguration\":{\"level\":\"warning\"},\"properties\":{\"tags\":[\"security\",\"CWE-377\"]}}]}},\"results\":[{\"ruleId\":\"python.lang.security.audit.formatted-sql-query\",\"level\":\"error\",\"message\":{\"text\":\"Unsanitized user_id interpolated into SQL SELECT query.\"},\"locations\":[{\"physicalLocation\":{\"artifactLocation\":{\"uri\":\"src/db/queries.py\"},\"region\":{\"startLine\":42,\"endLine\":42,\"startColumn\":12,\"endColumn\":58,\"snippet\":{\"text\":\"cursor.execute(f'SELECT * FROM users WHERE id = {user_id}')\"}}}}],\"partialFingerprints\":{\"primaryLocationLineHash\":\"fp-sql-89-line42\"}},{\"ruleId\":\"python.lang.best-practice.hardcoded-tmp-path\",\"level\":\"warning\",\"message\":{\"text\":\"Use tempfile.mkstemp() instead of /tmp/export.csv.\"},\"locations\":[{\"physicalLocation\":{\"artifactLocation\":{\"uri\":\"src/utils/export.py\"},\"region\":{\"startLine\":17,\"startColumn\":5}}}]}]},{\"tool\":{\"driver\":{\"name\":\"CodeQL\",\"semanticVersion\":\"2.19.1\",\"rules\":[{\"id\":\"py/sql-injection\",\"name\":\"SqlInjection\",\"defaultConfiguration\":{\"level\":\"error\"},\"properties\":{\"tags\":[\"security\",\"external/cwe/cwe-089\"],\"security-severity\":\"9.0\"}},{\"id\":\"py/unused-import\",\"name\":\"UnusedImport\",\"defaultConfiguration\":{\"level\":\"note\"},\"properties\":{\"tags\":[\"maintainability\"]}}]}},\"results\":[{\"ruleId\":\"py/sql-injection\",\"level\":\"error\",\"message\":{\"text\":\"SQL query built from user-controlled source.\"},\"locations\":[{\"physicalLocation\":{\"artifactLocation\":{\"uri\":\"./src/db/queries.py\"},\"region\":{\"startLine\":42,\"startColumn\":12}}}],\"partialFingerprints\":{\"primaryLocationLineHash\":\"fp-sql-89-line42\"}},{\"ruleId\":\"py/unused-import\",\"level\":\"note\",\"message\":{\"text\":\"Unused import 'os' in module.\"},\"locations\":[{\"physicalLocation\":{\"artifactLocation\":{\"uri\":\"src/utils/export.py\"},\"region\":{\"startLine\":3,\"startColumn\":1}}}]}]}]}"
+            ]
+        },
+        "sarifJson": {
+            "title": "Single SARIF JSON Payload (Optional Alias)",
+            "type": "string",
+            "description": "Optional single SARIF 2.1.0 JSON string.",
+            "editor": "textarea"
+        },
+        "reportUrls": {
+            "title": "SARIF Report URLs (Optional)",
+            "type": "array",
+            "description": "Optional list of public HTTP/HTTPS URLs pointing to SARIF 2.1.0 JSON files.",
+            "editor": "stringList"
+        },
+        "minSeverity": {
+            "title": "Minimum Severity Filter",
+            "type": "string",
+            "description": "Exclude findings below this severity threshold.",
+            "enum": ["note", "warning", "error"],
+            "default": "note",
+            "prefill": "note"
+        },
+        "deduplicate": {
+            "title": "Deduplicate by Fingerprint",
+            "type": "boolean",
+            "description": "Merge duplicate findings sharing SARIF fingerprints or canonical location/rule keys.",
+            "editor": "checkbox",
+            "default": true,
+            "prefill": true
+        },
+        "includeSuppressed": {
+            "title": "Include Suppressed Findings",
+            "type": "boolean",
+            "description": "Include SARIF findings marked with active suppressions in output and counts.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+        "failOnSeverity": {
+            "title": "CI Gate Fail Severity",
+            "type": "string",
+            "description": "Fail the CI gate when findings at or above this severity exceed maxErrors.",
+            "enum": ["error", "warning", "note", "never"],
+            "default": "error",
+            "prefill": "error"
+        },
+        "maxErrors": {
+            "title": "Maximum Allowed Gate Violations",
+            "type": "integer",
+            "description": "Maximum tolerated count of findings matching failOnSeverity before ciGate.passed becomes false.",
+            "minimum": 0,
+            "default": 0,
+            "prefill": 0
+        },
+        "dryRun": {
+            "title": "Dry Run Mode",
+            "type": "boolean",
+            "description": "When true, executes full local SARIF parsing, deduplication, and CI gating without Pay-Per-Event charges.",
+            "editor": "checkbox",
+            "default": true,
+            "prefill": true
+        }
+    },
+    "required": []
+}
